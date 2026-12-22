@@ -1,0 +1,16 @@
+{
+  "apphosting": {
+    "backendId": "lifepilot-ai",
+    "rootDir": "/",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "data",
+      ".env",
+      ".env.local",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "functions"
+    ]
+  }
+}

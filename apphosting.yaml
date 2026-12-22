@@ -1,0 +1,47 @@
+# Firebase App Hosting configuration for LifePilot AI
+# Docs: https://firebase.google.com/docs/app-hosting/configure
+
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  minInstances: 0
+  maxInstances: 4
+  concurrency: 80
+
+env:
+  - variable: NODE_ENV
+    value: production
+    availability:
+      - BUILD
+      - RUNTIME
+
+  - variable: AI_PROVIDER
+    value: auto
+    availability:
+      - RUNTIME
+
+  # Ephemeral SQLite path inside the container (see deployment notes about persistent DBs!)
+  - variable: DB_PATH
+    value: /tmp/lifepilot.db
+    availability:
+      - RUNTIME
+
+  # Uncomment after storing your API key in Google Cloud Secret Manager:
+  # - variable: GEMINI_API_KEY
+  #   secret: GEMINI_API_KEY
+  #   availability:
+  #     - RUNTIME
+  # - variable: GEMINI_MODEL
+  #   value: gemini-2.0-flash
+  #   availability:
+  #     - RUNTIME
+  #
+  # Optional OpenAI alternative:
+  # - variable: OPENAI_API_KEY
+  #   secret: OPENAI_API_KEY
+  #   availability:
+  #     - RUNTIME
+  # - variable: OPENAI_MODEL
+  #   value: gpt-4o-mini
+  #   availability:
+  #     - RUNTIME
